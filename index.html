@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <title>Docwrite</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css">
+  <!-- Font Awesome CSS (latest version) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- My new js file-->
+  <script src="chessboard.js"></script>
+  <script src="games.js"></script>
+
+  <style>
+    body {
+      background-image: url('cboard_v.png');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    nav {
+      opacity: 0.8;
+    }
+
+    .jumbotron {
+      opacity: 0.9;
+    }
+
+    .my-example {
+      margin: 20px;
+    }
+
+    .square {
+      height: 70px;
+      width: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .board {
+      width: 560px;
+      height: 560px;
+      opacity: 0.9;
+    }
+
+    .green {
+      background-color: green;
+    }
+
+    .white {
+      background-color: white;
+    }
+
+    .carousel {
+      margin-top: 20px;
+    }
+
+    .carousel-item {
+      text-align: center;
+      min-height: 280px;
+      /* Spriječite da se Carousle izobliči ako se iz nekog razloga slika ne učita */
+    }
+
+    h3 {
+      color: white;
+    }
+
+  </style>
+
+
+</head>
+
+
+<body>
+
+  <div class="my-example mt-5">
+
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark">
+      <a href="#" class="navbar-brand"><i class="fa-solid fa-chess"></i></a>
+      <button type="button" class="navbar-toggler" data-toggle="collapse" data-target="#navbarCollapse">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarCollapse">
+        <div class="navbar-nav">
+          <a href="#" class="nav-item nav-link active">Početna</a>
+          <a href="legende.html" class="nav-item nav-link">Legende</a>
+          <a href="partije.html" class="nav-item nav-link">Partije</a>
+          <a href="https://github.com/ste-star-alien" target="_blank" class="nav-item nav-link"><i class="fa-brands fa-github"></i></a>
+
+
+
+        </div>
+        <form class="form-inline ml-auto">
+          <input type="text" class="form-control mr-sm-2" placeholder="Pretraga" disabled>
+          <button type="submit" class="btn btn-outline-light" disabled>Traži</button>
+        </form>
+
+      </div>
+    </nav>
+  </div>
+
+  <div class="container-lg my-3">
+    <div id="myCarousel" class="carousel slide" data-interval="3000" data-ride="carousel">
+      <!-- Carousel indikator-->
+      <ol class="carousel-indicators">
+        <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+        <li data-target="#myCarousel" data-slide-to="1"></li>
+        <li data-target="#myCarousel" data-slide-to="2"></li>
+      </ol>
+      <!-- Omot za Carousel artikle -->
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+
+          <div class="d-flex justify-content-center">
+            <div id="board1"></div>
+          </div>
+
+        </div>
+        <div class="carousel-item">
+          <div class="d-flex justify-content-center">
+            <div id="board2"></div>
+          </div>
+
+        </div>
+        <div class="carousel-item">
+          <div class="d-flex justify-content-center">
+            <div id="board3"></div>
+          </div>
+          
+        </div>
+      </div>
+      <!-- Carousel kontrole -->
+      <a class="carousel-control-prev" href="#myCarousel" data-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </a>
+      <a class="carousel-control-next" href="#myCarousel" data-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </a>
+    </div>
+  </div>
+<div class="row justify-content-center">  <div class="col-md-5 justify-content-center"><h3>Na ovom sajtu su neke impresivne partije velemajstora odigranih u 20. veku, <a href="partije.html">kliknite ovde</a> i saznajte nesto vise o tim partijama </h3></div>
+</div>
+
+  <script>
+    size = "fa-4x";
+    let board1 = new chessBoard("board1", donald_bobby);
+    let board2 = new chessBoard("board2", karpov_topalov);
+    let board3 = new chessBoard("board3", tal_larsen);
+
+    board1.flip();
+    for(let i =0; i<22; i++){board1.next();}
+    for(let i =0; i<41; i++){board2.next();}
+    for(let i =0; i<31; i++){board3.next();}
+
+  </script>
+
+</body>
+
+
+
+</html>
