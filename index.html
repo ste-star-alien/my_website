@@ -16,11 +16,41 @@
   <script src="games.js"></script>
 
   <style>
-    body {
-      background-image: url('cboard_v.png');
-      background-size: cover;
-      background-repeat: no-repeat;
-      background-position: center;
+    html {
+      background-color: #000;
+    }
+
+    /* Zamućena, zatamnjena kopija slike popunjava ivice na širokim ekranima */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      z-index: -2;
+      background: url('pozadina_kralj.jpg') center / cover no-repeat;
+      filter: blur(28px) brightness(0.45);
+      transform: scale(1.15);
+    }
+
+    /* Oštra slika kralja u punoj visini, centrirana */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; right: 0; bottom: 0; left: 0;
+      z-index: -1;
+      background: url('pozadina_kralj.jpg') center bottom / contain no-repeat;
+      pointer-events: none;
+      /* Mekani prelaz ka zamućenim ivicama, bez oštre linije */
+      -webkit-mask-image: linear-gradient(to right, transparent calc(50% - 22vh), #000 calc(50% - 13vh), #000 calc(50% + 13vh), transparent calc(50% + 22vh));
+      mask-image: linear-gradient(to right, transparent calc(50% - 22vh), #000 calc(50% - 13vh), #000 calc(50% + 13vh), transparent calc(50% + 22vh));
+    }
+
+    /* Na telefonima slika popunjava ceo ekran */
+    @media (max-aspect-ratio: 3/4) {
+      body::after {
+        background-size: cover;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
     }
 
     nav {
